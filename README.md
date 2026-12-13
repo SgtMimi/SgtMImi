@@ -1,50 +1,84 @@
-# Hi, I'm Matías Iguacel
+<h1 align="center">Hi 👋, I'm Matías Iguacel</h1>
+<h3 align="center">Business Analyst | Data Analyst | Web Development & Cybersecurity Enthusiast</h3>
 
-**Business Analysis · Data Analytics · Web Development · Cybersecurity**
+<p align="center">
+  <img src="https://img.shields.io/badge/Argentina-Open%20to%20Remote%20Work-1476B8?style=flat-square" alt="Open to remote work in Argentina"/>
+  <img src="https://komarev.com/ghpvc/?username=sgtmimi&label=Profile%20views&color=0e75b6&style=flat" alt="Profile views"/>
+</p>
 
-Based in Argentina | Open to remote opportunities
+<p align="center">
+  <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-profile-trophy.vercel.app/?username=sgtmimi&theme=flat&no-frame=true&margin-w=8" alt="GitHub trophies"/></a>
+</p>
 
-I bring professional experience in administrative operations, accounting processes, judicial workflows and document management. My focus is on applying data, technology and structured business analysis to improve processes and support informed decisions.
+## 👨‍💻 About me
 
-## Areas of expertise and development
+- 💼 Administrative and judicial operations professional at the Judiciary of Río Negro, Argentina.
+- 📊 Focused on Business Analysis, Data Analytics, Business Intelligence and process improvement.
+- ⚙️ Experience automating administrative workflows with Microsoft Access, including more than 150 service bills.
+- 🌱 Currently expanding my knowledge of cybersecurity, networking and business intelligence.
+- 🔭 Featured project: [Retail Sales Analysis — Power BI](https://github.com/SgtMimi/ARCHIVOS-DA).
+- 🎓 IBM SkillsBuild Business Analysis | Coderhouse Data Analytics & Web Development | SQL training.
+- 🌎 Spanish (native) and English (B1).
+- ⚡ Outside technology: sports, movies, gaming and cats.
 
-| Area | Skills and interests |
+## 📊 Business Analysis & Data Analytics
+
+<p>
+  <img src="https://img.shields.io/badge/Business%20Analysis-253858?style=for-the-badge" alt="Business Analysis"/>
+  <img src="https://img.shields.io/badge/Microsoft%20Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="Excel"/>
+  <img src="https://img.shields.io/badge/SQL-336791?style=for-the-badge&logo=postgresql&logoColor=white" alt="SQL"/>
+  <img src="https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" alt="Power BI"/>
+  <img src="https://img.shields.io/badge/DAX-EDB900?style=for-the-badge" alt="DAX"/>
+  <img src="https://img.shields.io/badge/Power%20Query-217346?style=for-the-badge" alt="Power Query"/>
+  <img src="https://img.shields.io/badge/Microsoft%20Access-A4373A?style=for-the-badge&logo=microsoftaccess&logoColor=white" alt="Access"/>
+</p>
+
+Problem framing · Stakeholder analysis · Requirements · Process improvement · Data modeling · KPI reporting · Financial administration
+
+## 💻 Web Development
+
+<p align="left">
+  <a href="https://developer.mozilla.org/en-US/docs/Web/HTML"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" alt="HTML5" width="40" height="40"/></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/CSS"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" alt="CSS3" width="40" height="40"/></a>
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript" width="40" height="40"/></a>
+  <a href="https://sass-lang.com"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/sass/sass-original.svg" alt="Sass" width="40" height="40"/></a>
+  <a href="https://getbootstrap.com"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap" width="40" height="40"/></a>
+  <a href="https://git-scm.com"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" alt="Git" width="40" height="40"/></a>
+</p>
+
+## 🛡️ Cybersecurity — Continuous Learning
+
+<p>
+  <img src="https://img.shields.io/badge/Networking-176B87?style=for-the-badge" alt="Networking"/>
+  <img src="https://img.shields.io/badge/Security%20Fundamentals-34495E?style=for-the-badge" alt="Security fundamentals"/>
+  <img src="https://img.shields.io/badge/Risk%20Awareness-385E50?style=for-the-badge" alt="Risk awareness"/>
+</p>
+
+Developing knowledge of network security, secure practices, firewalls and VPN fundamentals.
+
+## 🚀 Portfolio
+
+| Project | Focus |
 |---|---|
-| Business Analysis | Problem framing, stakeholder analysis, requirements, process improvement, solution evaluation, KPIs |
-| Data Analytics & BI | Excel, SQL, Power BI, DAX, data modeling, reporting |
-| Web Development | HTML, CSS, JavaScript, Sass, Bootstrap, Git |
-| Cybersecurity | Developing knowledge of networking, security fundamentals, risk awareness and secure practices |
-| Administration & Finance | Accounting records, administrative automation, document management |
+| [Retail Sales Analysis](https://github.com/SgtMimi/ARCHIVOS-DA) | Power BI, sales data and relational modeling |
+| [Web Portfolio Project](https://github.com/SgtMimi/proyecto_porfolio) | Web development and responsive design planning |
+| [JavaScript Practice](https://github.com/SgtMimi/java) | Programming fundamentals |
 
-## Featured project
+## 📈 GitHub Activity
 
-- [Retail Sales Analysis — Power BI](https://github.com/SgtMimi/ARCHIVOS-DA): Data Analytics training project with sales datasets, entity-relationship models and a Power BI report.
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=sgtmimi&show_icons=true&theme=transparent&hide_border=true" alt="GitHub statistics"/>
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=sgtmimi&layout=compact&theme=transparent&hide_border=true" alt="Top repository languages"/>
+</p>
 
-## Previous development projects
+<p align="center">
+  <img src="https://streak-stats.demolab.com/?user=sgtmimi&theme=transparent&hide_border=true" alt="GitHub contribution streak"/>
+</p>
 
-- [Web portfolio project](https://github.com/SgtMimi/proyecto_porfolio)
-- [JavaScript practice](https://github.com/SgtMimi/java)
+## 🤝 Connect with me
 
-## Professional background
-
-- Judicial and administrative operations at the Judiciary of Río Negro, Argentina.
-- Experience supporting accounting and financial administration.
-- Administrative automation using Microsoft Access, including a workflow for more than 150 service bills.
-
-## Education and continuous learning
-
-- IBM SkillsBuild — Business Analysis
-- Coderhouse — Data Analytics and Web Development
-- SQL training
-- Ongoing learning in cybersecurity and business intelligence
-
-## Languages
-
-- Spanish — Native
-- English — Intermediate (B1)
-
-## Contact
-
-- [Email](mailto:matieiguacel@gmail.com)
-- [GitHub](https://github.com/SgtMimi)
-
+<p align="left">
+  <a href="mailto:matieiguacel@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+  <a href="https://github.com/SgtMimi"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+  <a href="https://instagram.com/matiguacel"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a>
+</p>
