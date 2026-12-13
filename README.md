@@ -1,29 +1,50 @@
-<h1 align="center">Hi 👋, I'm Matías Iguacel</h1>
-<h3 align="center">I am a lover of movies, TV Series, sports and cats.</h3>
+# Hi, I'm Matías Iguacel
 
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=sgtmimi&label=Profile%20views&color=0e75b6&style=flat" alt="sgtmimi" /> </p>
+**Business Analysis · Data Analytics · Web Development · Cybersecurity**
 
-<p align="left"> <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-profile-trophy.vercel.app/?username=sgtmimi" alt="sgtmimi" /></a> </p>
+Based in Argentina | Open to remote opportunities
 
-- 🔭 I’m currently working on [Luigu](https://github.com/SgtMimi/proyecto_porfolio.git)
+I bring professional experience in administrative operations, accounting processes, judicial workflows and document management. My focus is on applying data, technology and structured business analysis to improve processes and support informed decisions.
 
-- 🌱 I’m currently learning **Right now: JavaScript to be a fullstack developer**
+## Areas of expertise and development
 
-- 📫 How to reach me **matieiguacel@gmail.com**
+| Area | Skills and interests |
+|---|---|
+| Business Analysis | Problem framing, stakeholder analysis, requirements, process improvement, solution evaluation, KPIs |
+| Data Analytics & BI | Excel, SQL, Power BI, DAX, data modeling, reporting |
+| Web Development | HTML, CSS, JavaScript, Sass, Bootstrap, Git |
+| Cybersecurity | Developing knowledge of networking, security fundamentals, risk awareness and secure practices |
+| Administration & Finance | Accounting records, administrative automation, document management |
 
-- ⚡ Fun fact **I am a PC gamer.**
+## Featured project
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://instagram.com/matiguacel" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="matiguacel" height="30" width="40" /></a>
-<a href="https://discord.gg/Sgt.Mimi#9963" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/discord.svg" alt="Sgt.Mimi#9963" height="30" width="40" /></a>
-</p>
+- [Retail Sales Analysis — Power BI](https://github.com/SgtMimi/ARCHIVOS-DA): Data Analytics training project with sales datasets, entity-relationship models and a Power BI report.
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://getbootstrap.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain-wordmark.svg" alt="bootstrap" width="40" height="40"/> </a> <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> <a href="https://sass-lang.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/sass/sass-original.svg" alt="sass" width="40" height="40"/> </a> </p>
+## Previous development projects
 
-<p><img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=sgtmimi&show_icons=true&locale=en&layout=compact" alt="sgtmimi" /></p>
+- [Web portfolio project](https://github.com/SgtMimi/proyecto_porfolio)
+- [JavaScript practice](https://github.com/SgtMimi/java)
 
-<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=sgtmimi&show_icons=true&locale=en" alt="sgtmimi" /></p>
+## Professional background
 
-<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=sgtmimi&" alt="sgtmimi" /></p>
+- Judicial and administrative operations at the Judiciary of Río Negro, Argentina.
+- Experience supporting accounting and financial administration.
+- Administrative automation using Microsoft Access, including a workflow for more than 150 service bills.
+
+## Education and continuous learning
+
+- IBM SkillsBuild — Business Analysis
+- Coderhouse — Data Analytics and Web Development
+- SQL training
+- Ongoing learning in cybersecurity and business intelligence
+
+## Languages
+
+- Spanish — Native
+- English — Intermediate (B1)
+
+## Contact
+
+- [Email](mailto:matieiguacel@gmail.com)
+- [GitHub](https://github.com/SgtMimi)
+
