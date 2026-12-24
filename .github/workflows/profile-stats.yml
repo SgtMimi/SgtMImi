@@ -1,0 +1,182 @@
+name: Refresh profile statistics
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Refresh aggregate language and commit statistics
+        env:
+          STATS_READ_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import html
+          import json
+          import os
+          import re
+          import sys
+          from collections import Counter
+          from urllib.error import HTTPError
+          from urllib.parse import quote, urlencode
+          from urllib.request import Request, urlopen
+          
+          reader = os.environ["STATS_READ_TOKEN"]
+          writer = os.environ["GITHUB_TOKEN"]
+          profile = os.environ["GITHUB_REPOSITORY"]
+          owner = profile.split("/")[0]
+          api = "https://api.github.com"
+          if not reader:
+              sys.exit("Configure PROFILE_STATS_TOKEN in the profile repository's Actions secrets.")
+          
+          def request(path, token=reader, method="GET", payload=None):
+              req = Request(api + path, method=method, data=json.dumps(payload).encode() if payload is not None else None,
+                            headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
+                                     "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "profile-stats-workflow"})
+              with urlopen(req, timeout=60) as res:
+                  return json.load(res)
+          
+          def pages(path, **params):
+              p = 1
+              while True:
+                  items = request(path + "?" + urlencode({**params, "per_page": 100, "page": p}))
+                  if not isinstance(items, list):
+                      raise RuntimeError("Unexpected paginated response")
+                  yield from items
+                  if len(items) < 100:
+                      break
+                  p += 1
+          
+          def repo_path(repo):
+              return "/repos/" + quote(repo["owner"]["login"], safe="") + "/" + quote(repo["name"], safe="")
+          
+          def badge(label, value, color, logo=None):
+              def part(s):
+                  return quote(str(s).replace("_", "__").replace("-", "--"), safe="")
+              url = "https://img.shields.io/badge/" + "-".join([part(label), part(value), color]) + "?style=for-the-badge"
+              if logo:
+                  url += "&logo=" + quote(logo, safe="") + "&logoColor=white"
+              return '  <img src="' + html.escape(url, quote=True) + '" alt="' + html.escape(str(label) + " " + str(value), quote=True) + '"/>'
+          
+          # Discover public repositories as well as private repositories explicitly granted to the token.
+          repos = {}
+          for repo in list(pages("/users/" + quote(owner, safe="") + "/repos", type="owner")) + list(pages("/user/repos", affiliation="owner", visibility="private")):
+              if repo["owner"]["login"].lower() == owner.lower() and not repo["fork"] and repo["full_name"].lower() != profile.lower():
+                  repos[repo["full_name"].lower()] = repo
+          
+          project = repos.get((owner + "/Anoxia").lower())
+          if not project or not project["private"]:
+              sys.exit("The read token must have access to the private ANOXIA repository; keeping previous statistics.")
+          
+          # Count each reachable commit once over every branch. A branch's first commit identifies its tip.
+          path = repo_path(project)
+          branches = list(pages(path + "/branches"))
+          tips = {branch["commit"]["sha"] for branch in branches}
+          commits = set()
+          latest = None
+          for tip in sorted(tips):
+              first = True
+              for commit in pages(path + "/commits", sha=tip):
+                  commits.add(commit["sha"])
+                  if first:
+                      candidate = (commit["commit"]["committer"]["date"], commit["sha"])
+                      latest = max(latest, candidate) if latest else candidate
+                      first = False
+          if not latest:
+              raise RuntimeError("No ANOXIA commits returned")
+          
+          # GitHub's language classifier covers every recognized language on default branches.
+          languages = Counter()
+          for repo in repos.values():
+              if repo is not project:
+                  languages.update(request(repo_path(repo) + "/languages"))
+          
+          # ANOXIA is under active development on non-default branches. Count source bytes in
+          # the newest branch tip, not the older default branch. Never publish filenames or source.
+          extensions = {
+              ".cs": "C#", ".js": "JavaScript", ".jsx": "JavaScript", ".mjs": "JavaScript",
+              ".cjs": "JavaScript", ".ts": "TypeScript", ".tsx": "TypeScript",
+              ".html": "HTML", ".htm": "HTML", ".css": "CSS", ".scss": "SCSS", ".sass": "Sass",
+              ".uss": "CSS", ".py": "Python", ".gd": "GDScript", ".rs": "Rust", ".go": "Go",
+              ".java": "Java", ".kt": "Kotlin", ".kts": "Kotlin", ".swift": "Swift",
+              ".c": "C", ".cpp": "C++", ".cc": "C++", ".cxx": "C++", ".hpp": "C++",
+              ".h": "C", ".lua": "Lua", ".rb": "Ruby", ".php": "PHP", ".sql": "SQL",
+              ".sh": "Shell", ".bash": "Shell", ".ps1": "PowerShell", ".r": "R",
+              ".dart": "Dart", ".vue": "Vue", ".svelte": "Svelte", ".fs": "F#",
+              ".vb": "Visual Basic .NET", ".hlsl": "HLSL", ".shader": "ShaderLab",
+              ".glsl": "GLSL", ".compute": "HLSL", ".wgsl": "WGSL", ".zig": "Zig",
+              ".ex": "Elixir", ".exs": "Elixir", ".scala": "Scala", ".pl": "Perl"
+          }
+          tree = request(path + "/git/trees/" + latest[1] + "?recursive=1")
+          if tree.get("truncated"):
+              raise RuntimeError("ANOXIA tree is truncated; refusing to publish incomplete stats")
+          project_languages = Counter()
+          for item in tree["tree"]:
+              if item["type"] != "blob":
+                  continue
+              filename = item["path"]
+              if filename.startswith(("Assets/TutorialInfo/", "Library/", "Packages/", "Temp/", "obj/")):
+                  continue
+              language = extensions.get(os.path.splitext(filename)[1].lower())
+              if language:
+                  project_languages[language] += item.get("size", 0)
+          languages.update(project_languages)
+          total = sum(languages.values())
+          if not total:
+              raise RuntimeError("No language data returned")
+          
+          styles = {
+              "HTML": ("E34F26", "html5"), "C#": ("512BD4", "csharp"),
+              "JavaScript": ("D4A900", "javascript"), "Python": ("3776AB", "python"),
+              "TypeScript": ("3178C6", "typescript"), "CSS": ("663399", "css"),
+              "C++": ("00599C", "cplusplus"), "Rust": ("B7410E", "rust"),
+              "Go": ("007D9C", "go"), "Java": ("B07219", None), "SQL": ("336791", None),
+          }
+          language_lines = []
+          for language, size in languages.most_common():
+              if size <= 0:
+                  continue
+              color, logo = styles.get(language, ("52677C", None))
+              language_lines.append(badge(language, f"{size / total:.1%}", color, logo))
+          lang_block = '\n<p align="center"><b>Languages used — public repositories + accessible private repositories</b></p>\n\n<p align="center">\n' + "\n".join(language_lines) + '\n</p>\n\n<p align="center"><sub>Automatically updated daily. GitHub language bytes for default branches; ANOXIA source bytes from its latest branch tip (recognized source extensions, excluding Unity tutorial files and assets).</sub></p>\n'
+          project_lines = [badge("Commits", len(commits), "1476B8")]
+          for language, _ in project_languages.most_common():
+              color, logo = styles.get(language, ("52677C", None))
+              project_lines.append(badge("Language", language, color, logo))
+          project_lines.append(badge("Engine", "Unity", "222C37", "unity"))
+          project_block = '\n<p align="center"><b>ANOXIA — Active development</b><br/>\n' + "\n".join(project_lines) + '\n</p>\n\n<p align="center"><sub>Automatically updated daily. Unique repository commits across all branches; private code remains private.</sub></p>\n'
+          
+          def replace_block(text, name, body):
+              begin = "<!-- STATS:" + name + ":START -->"
+              end = "<!-- STATS:" + name + ":END -->"
+              if text.count(begin) != 1 or text.count(end) != 1:
+                  raise RuntimeError("Missing or duplicate README stats markers: " + name)
+              pattern = re.escape(begin) + r".*?" + re.escape(end)
+              result, n = re.subn(pattern, lambda _: begin + "\n" + body + "\n" + end, text, flags=re.S)
+              if n != 1:
+                  raise RuntimeError("Unexpected stats section")
+              return result
+          
+          entry = request("/repos/" + profile + "/contents/README.md?ref=main", writer)
+          original = base64.b64decode(entry["content"]).decode("utf-8")
+          updated = replace_block(replace_block(original, "LANGUAGES", lang_block), "ANOXIA", project_block)
+          if original == updated:
+              print("Statistics unchanged.")
+          else:
+              request("/repos/" + profile + "/contents/README.md", writer, "PUT", {
+                  "message": "chore: refresh profile statistics",
+                  "content": base64.b64encode(updated.encode("utf-8")).decode("ascii"),
+                  "sha": entry["sha"], "branch": "main"
+              })
+              print("Profile statistics updated.")
+          PY
