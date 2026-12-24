@@ -72,6 +72,7 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
   <img src="https://github-readme-stats.vercel.app/api?username=sgtmimi&show_icons=true&include_all_commits=true&theme=transparent&hide_border=true" alt="Public GitHub statistics — all-time commits"/>
 </p>
 
+<!-- STATS:LANGUAGES:START -->
 <p align="center"><b>Languages used — public repositories + ANOXIA</b></p>
 
 <p align="center">
@@ -81,11 +82,13 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 </p>
 
 <p align="center"><sub>Verified source-file size breakdown (HTML, JavaScript and C#), including the latest ANOXIA development branch, excluding Unity template files, configuration and assets. Embedded code is counted with its enclosing file. Snapshot: 2026-12-24.</sub></p>
+<!-- STATS:LANGUAGES:END -->
 
 <p align="center">
   <img src="https://streak-stats.demolab.com/?user=sgtmimi&theme=transparent&hide_border=true" alt="GitHub contribution streak"/>
 </p>
 
+<!-- STATS:ANOXIA:START -->
 <p align="center"><b>ANOXIA — Active development</b><br/>
   <img src="https://img.shields.io/badge/Commits-5-1476B8?style=flat-square" alt="5 unique commits across all branches"/>
   <img src="https://img.shields.io/badge/Language-C%23-512BD4?style=flat-square&logo=csharp&logoColor=white" alt="C#"/>
@@ -93,6 +96,7 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 </p>
 
 <p align="center"><sub>Private project snapshot verified on 2026-12-24; commits counted once across all branches. Public cards do not include private repository languages or commits.</sub></p>
+<!-- STATS:ANOXIA:END -->
 
 ## 🤝 Connect with me
 
