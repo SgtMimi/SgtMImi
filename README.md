@@ -73,15 +73,17 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 </p>
 
 <!-- STATS:LANGUAGES:START -->
-<p align="center"><b>Languages used — public repositories + ANOXIA</b></p>
+
+<p align="center"><b>Languages used — public repositories + accessible private repositories</b></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/HTML-52.4%25-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML 52.4%"/>
-  <img src="https://img.shields.io/badge/C%23-41.4%25-512BD4?style=for-the-badge&logo=csharp&logoColor=white" alt="C# 41.4%"/>
-  <img src="https://img.shields.io/badge/JavaScript-6.2%25-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript 6.2%"/>
+  <img src="https://img.shields.io/badge/HTML-52.4%25-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="HTML 52.4%"/>
+  <img src="https://img.shields.io/badge/C%23-41.4%25-512BD4?style=for-the-badge&amp;logo=csharp&amp;logoColor=white" alt="C# 41.4%"/>
+  <img src="https://img.shields.io/badge/JavaScript-6.2%25-D4A900?style=for-the-badge&amp;logo=javascript&amp;logoColor=white" alt="JavaScript 6.2%"/>
 </p>
 
-<p align="center"><sub>Verified source-file size breakdown (HTML, JavaScript and C#), including the latest ANOXIA development branch, excluding Unity template files, configuration and assets. Embedded code is counted with its enclosing file. Snapshot: 2026-12-24.</sub></p>
+<p align="center"><sub>Automatically updated daily. GitHub language bytes for default branches; ANOXIA source bytes from its latest branch tip (recognized source extensions, excluding Unity tutorial files and assets).</sub></p>
+
 <!-- STATS:LANGUAGES:END -->
 
 <p align="center">
@@ -89,13 +91,15 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 </p>
 
 <!-- STATS:ANOXIA:START -->
+
 <p align="center"><b>ANOXIA — Active development</b><br/>
-  <img src="https://img.shields.io/badge/Commits-5-1476B8?style=flat-square" alt="5 unique commits across all branches"/>
-  <img src="https://img.shields.io/badge/Language-C%23-512BD4?style=flat-square&logo=csharp&logoColor=white" alt="C#"/>
-  <img src="https://img.shields.io/badge/Engine-Unity-222C37?style=flat-square&logo=unity&logoColor=white" alt="Unity"/>
+  <img src="https://img.shields.io/badge/Commits-5-1476B8?style=for-the-badge" alt="Commits 5"/>
+  <img src="https://img.shields.io/badge/Language-C%23-512BD4?style=for-the-badge&amp;logo=csharp&amp;logoColor=white" alt="Language C#"/>
+  <img src="https://img.shields.io/badge/Engine-Unity-222C37?style=for-the-badge&amp;logo=unity&amp;logoColor=white" alt="Engine Unity"/>
 </p>
 
-<p align="center"><sub>Private project snapshot verified on 2026-12-24; commits counted once across all branches. Public cards do not include private repository languages or commits.</sub></p>
+<p align="center"><sub>Automatically updated daily. Unique repository commits across all branches; private code remains private.</sub></p>
+
 <!-- STATS:ANOXIA:END -->
 
 ## 🤝 Connect with me
