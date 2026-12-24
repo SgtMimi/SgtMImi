@@ -1,6 +1,9 @@
 name: Refresh profile statistics
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile-stats.yml']
   schedule:
     - cron: '17 9 * * *'
 permissions:
@@ -74,9 +77,15 @@ jobs:
               if repo["owner"]["login"].lower() == owner.lower() and not repo["fork"] and repo["full_name"].lower() != profile.lower():
                   repos[repo["full_name"].lower()] = repo
           
-          project = repos.get((owner + "/Anoxia").lower())
-          if not project or not project["private"]:
-              sys.exit("The read token must have access to the private ANOXIA repository; keeping previous statistics.")
+          # Fine-grained tokens may not enumerate every authorized private repository.
+          # Query ANOXIA directly instead of relying on the listing endpoint.
+          try:
+              project = request("/repos/" + quote(owner, safe="") + "/Anoxia")
+          except HTTPError as exc:
+              if exc.code in (403, 404):
+                  sys.exit("PROFILE_STATS_TOKEN cannot read ANOXIA. Check the token's repository selection and Contents: Read-only permission.")
+              raise
+          repos[project["full_name"].lower()] = project
           
           # Count each reachable commit once over every branch. A branch's first commit identifies its tip.
           path = repo_path(project)
