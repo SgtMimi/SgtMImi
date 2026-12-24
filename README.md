@@ -66,14 +66,24 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 
 ## 📈 GitHub Activity
 
+<p align="center"><b>Public repository statistics</b></p>
+
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=sgtmimi&show_icons=true&theme=transparent&hide_border=true" alt="GitHub statistics"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=sgtmimi&layout=compact&theme=transparent&hide_border=true" alt="Top repository languages"/>
+  <img src="https://github-readme-stats.vercel.app/api?username=sgtmimi&show_icons=true&include_all_commits=true&theme=transparent&hide_border=true" alt="Public GitHub statistics — all-time commits"/>
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=sgtmimi&layout=compact&theme=transparent&hide_border=true" alt="Top public repository languages"/>
 </p>
 
 <p align="center">
   <img src="https://streak-stats.demolab.com/?user=sgtmimi&theme=transparent&hide_border=true" alt="GitHub contribution streak"/>
 </p>
+
+<p align="center"><b>ANOXIA — Active development</b><br/>
+  <img src="https://img.shields.io/badge/Commits-5-1476B8?style=flat-square" alt="5 unique commits across all branches"/>
+  <img src="https://img.shields.io/badge/Language-C%23-512BD4?style=flat-square&logo=csharp&logoColor=white" alt="C#"/>
+  <img src="https://img.shields.io/badge/Engine-Unity-222C37?style=flat-square&logo=unity&logoColor=white" alt="Unity"/>
+</p>
+
+<p align="center"><sub>Private project snapshot verified on 2026-12-24; commits counted once across all branches. Public cards do not include private repository languages or commits.</sub></p>
 
 ## 🤝 Connect with me
 
