@@ -70,8 +70,17 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 
 <p align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=sgtmimi&show_icons=true&include_all_commits=true&theme=transparent&hide_border=true" alt="Public GitHub statistics — all-time commits"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=sgtmimi&layout=compact&theme=transparent&hide_border=true" alt="Top public repository languages"/>
 </p>
+
+<p align="center"><b>Languages used — public repositories + ANOXIA</b></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML-52.4%25-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML 52.4%"/>
+  <img src="https://img.shields.io/badge/C%23-41.4%25-512BD4?style=for-the-badge&logo=csharp&logoColor=white" alt="C# 41.4%"/>
+  <img src="https://img.shields.io/badge/JavaScript-6.2%25-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript 6.2%"/>
+</p>
+
+<p align="center"><sub>Verified source-file size breakdown (HTML, JavaScript and C#), including the latest ANOXIA development branch, excluding Unity template files, configuration and assets. Embedded code is counted with its enclosing file. Snapshot: 2026-12-24.</sub></p>
 
 <p align="center">
   <img src="https://streak-stats.demolab.com/?user=sgtmimi&theme=transparent&hide_border=true" alt="GitHub contribution streak"/>
