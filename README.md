@@ -77,9 +77,9 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 <p align="center"><b>Languages used — public repositories + accessible private repositories</b></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/HTML-52.4%25-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="HTML 52.4%"/>
-  <img src="https://img.shields.io/badge/C%23-41.4%25-512BD4?style=for-the-badge&amp;logo=csharp&amp;logoColor=white" alt="C# 41.4%"/>
-  <img src="https://img.shields.io/badge/JavaScript-6.2%25-D4A900?style=for-the-badge&amp;logo=javascript&amp;logoColor=white" alt="JavaScript 6.2%"/>
+  <img src="https://img.shields.io/badge/C%23-92.4%25-512BD4?style=for-the-badge&amp;logo=csharp&amp;logoColor=white" alt="C# 92.4%"/>
+  <img src="https://img.shields.io/badge/HTML-6.8%25-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="HTML 6.8%"/>
+  <img src="https://img.shields.io/badge/JavaScript-0.8%25-D4A900?style=for-the-badge&amp;logo=javascript&amp;logoColor=white" alt="JavaScript 0.8%"/>
 </p>
 
 <p align="center"><sub>Automatically updated daily. GitHub language bytes for default branches; ANOXIA source bytes from its latest branch tip (recognized source extensions, excluding Unity tutorial files and assets).</sub></p>
@@ -93,7 +93,7 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 <!-- STATS:ANOXIA:START -->
 
 <p align="center"><b>ANOXIA — Active development</b><br/>
-  <img src="https://img.shields.io/badge/Commits-5-1476B8?style=for-the-badge" alt="Commits 5"/>
+  <img src="https://img.shields.io/badge/Commits-17-1476B8?style=for-the-badge" alt="Commits 17"/>
   <img src="https://img.shields.io/badge/Language-C%23-512BD4?style=for-the-badge&amp;logo=csharp&amp;logoColor=white" alt="Language C#"/>
   <img src="https://img.shields.io/badge/Engine-Unity-222C37?style=for-the-badge&amp;logo=unity&amp;logoColor=white" alt="Engine Unity"/>
 </p>
