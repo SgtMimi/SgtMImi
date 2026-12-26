@@ -1,5 +1,5 @@
 <h1 align="center">Hi 👋, I'm Matías Iguacel</h1>
-<h3 align="center">Business Analyst | Data Analyst | Web Development & Cybersecurity Enthusiast</h3>
+<h3 align="center">Business Analyst | Data Analyst | Hobbyist Game Developer | Web Development & Cybersecurity Enthusiast</h3>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Argentina-Open%20to%20Remote%20Work-1476B8?style=flat-square" alt="Open to remote work in Argentina"/>
@@ -15,9 +15,9 @@
 - 💼 Administrative and judicial operations professional at the Judiciary of Río Negro, Argentina.
 - 📊 Focused on Business Analysis, Data Analytics, Business Intelligence and process improvement.
 - ⚙️ Experience automating administrative workflows with Microsoft Access, including more than 150 service bills.
-- 🌱 Currently expanding my knowledge of cybersecurity, networking and business intelligence.
+- 🌱 Currently expanding my knowledge of artificial intelligence, cybersecurity, networking and business intelligence.
 - 🔭 Featured project: [Retail Sales Analysis — Power BI](https://github.com/SgtMimi/ARCHIVOS-DA).
-- 🎓 IBM SkillsBuild Business Analysis | Coderhouse Data Analytics & Web Development | SQL training.
+- 🎓 IBM SkillsBuild Business Analyst Certificate & Data Analytics Certificate | Coderhouse Data Analytics & Web Development | SQL training.
 - 🌎 Spanish (native) and English (B1).
 - ⚡ Outside technology: sports, movies, gaming and cats.
 
@@ -56,12 +56,30 @@ Problem framing · Stakeholder analysis · Requirements · Process improvement �
 
 Developing knowledge of network security, secure practices, firewalls and VPN fundamentals.
 
+## 🎮 Game Development — Hobby Projects
+
+<p>
+  <img src="https://img.shields.io/badge/Unity-222C37?style=for-the-badge&logo=unity&logoColor=white" alt="Unity"/>
+  <img src="https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=csharp&logoColor=white" alt="C#"/>
+</p>
+
+- **ANOXIA** — Personal game development project in Unity and C#.
+- Exploring gameplay systems, quests and objectives, worldbuilding, save systems and automated testing.
+- Developing iteratively with Git and AI-assisted coding tools. This is a hobby project, not professional game development experience.
+
+## 🤖 Artificial Intelligence — Continuous Learning
+
+- Currently pursuing IBM SkillsBuild Artificial Intelligence training.
+- Exploring AI fundamentals, responsible AI, task suitability and AI-assisted development.
+
 ## 🚀 Portfolio
 
 | Project | Focus |
 |---|---|
 | [Retail Sales Analysis](https://github.com/SgtMimi/ARCHIVOS-DA) | Power BI, sales data and relational modeling |
 | [Web Portfolio Project](https://github.com/SgtMimi/proyecto_porfolio) | Web development and responsive design planning |
+| [Professional Portfolio](https://sgtmimi.github.io/) | Business Analysis and Data Analytics portfolio |
+| ANOXIA (private project) | Hobbyist game development with Unity and C# |
 | [JavaScript Practice](https://github.com/SgtMimi/java) | Programming fundamentals |
 
 ## 📈 GitHub Activity
