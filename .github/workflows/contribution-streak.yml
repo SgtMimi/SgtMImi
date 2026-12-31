@@ -1,0 +1,133 @@
+name: Refresh official contribution calendar
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/contribution-streak.yml']
+  schedule:
+    - cron: '27 9 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: contribution-streak
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read GitHub contribution calendar and generate SVG
+        env:
+          STATS_READ_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import datetime as dt
+          import html
+          import json
+          import os
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+          from zoneinfo import ZoneInfo
+          
+          repo = os.environ["GITHUB_REPOSITORY"]
+          owner = repo.split("/")[0]
+          reader = os.environ["STATS_READ_TOKEN"]
+          writer = os.environ["GITHUB_TOKEN"]
+          if not reader:
+              raise RuntimeError("PROFILE_STATS_TOKEN is not configured")
+          
+          def request(path, token, method="GET", payload=None):
+              headers = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
+                         "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "profile-contribution-calendar"}
+              req = Request("https://api.github.com" + path, method=method, headers=headers,
+                            data=json.dumps(payload).encode() if payload is not None else None)
+              with urlopen(req, timeout=60) as res:
+                  return json.load(res)
+          
+          def graphql(query, variables):
+              result = request("/graphql", reader, "POST", {"query": query, "variables": variables})
+              if result.get("errors") or not result.get("data"):
+                  raise RuntimeError("GitHub could not return contribution-calendar data; leaving the previous card unchanged")
+              return result["data"]
+          
+          user = graphql("query($login:String!) { user(login:$login) { createdAt } }", {"login": owner})["user"]
+          if not user:
+              raise RuntimeError("Profile not found")
+          created = dt.datetime.fromisoformat(user["createdAt"].replace("Z", "+00:00")).date()
+          today = dt.datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).date()
+          query = """query($login:String!, $from:DateTime!, $to:DateTime!) {
+            user(login:$login) {
+              contributionsCollection(from:$from,to:$to) {
+                contributionCalendar {
+                  totalContributions
+                  weeks { contributionDays { date contributionCount } }
+                }
+              }
+            }
+          }"""
+          dates = {}
+          for year in range(created.year, today.year + 1):
+              start = max(created, dt.date(year, 1, 1))
+              end = min(today, dt.date(year, 12, 31))
+              calendar = graphql(query, {"login":owner,"from":start.isoformat()+"T00:00:00Z",
+                                         "to":end.isoformat()+"T23:59:59Z"})["user"]["contributionsCollection"]["contributionCalendar"]
+              segment = {}
+              for week in calendar["weeks"]:
+                  for day in week["contributionDays"]:
+                      date = dt.date.fromisoformat(day["date"])
+                      if start <= date <= end:
+                          segment[date] = int(day["contributionCount"])
+              if len(segment) != (end-start).days + 1:
+                  raise RuntimeError("GitHub returned an incomplete calendar; leaving the previous card unchanged")
+              dates.update(segment)
+          
+          total = sum(dates.values())
+          longest = current = run = 0
+          for d in sorted(dates):
+              run = run + 1 if dates[d] > 0 else 0
+              longest = max(longest, run)
+          d = today
+          if dates.get(d, 0) == 0:
+              d -= dt.timedelta(days=1)
+          while dates.get(d, 0) > 0:
+              current += 1
+              d -= dt.timedelta(days=1)
+          
+          def esc(v):
+              return html.escape(str(v), quote=True)
+          svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="555" height="162" viewBox="0 0 555 162" role="img" aria-label="GitHub contribution calendar: {total} total, {current} day current streak, {longest} day longest streak">
+            <rect x="0.5" y="0.5" width="554" height="161" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+            <path d="M185 19V133M370 19V133" stroke="#d8dee4"/>
+            <g font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="#0969da">
+              <text x="92.5" y="64" font-size="26" font-weight="700">{esc(total)}</text>
+              <text x="92.5" y="91" font-size="12">Total Contributions</text>
+              <text x="92.5" y="111" font-size="10" fill="#57606a">Since {esc(created.isoformat())}</text>
+              <circle cx="277.5" cy="52" r="28" fill="none" stroke="#0969da" stroke-width="3"/>
+              <text x="277.5" y="61" font-size="25" font-weight="700">{esc(current)}</text>
+              <text x="277.5" y="91" font-size="12" font-weight="700">Current Streak</text>
+              <text x="277.5" y="111" font-size="10" fill="#57606a">{esc(today.isoformat())}</text>
+              <text x="462.5" y="64" font-size="26" font-weight="700">{esc(longest)}</text>
+              <text x="462.5" y="91" font-size="12">Longest Streak</text>
+              <text x="462.5" y="111" font-size="10" fill="#57606a">Consecutive days</text>
+              <text x="277.5" y="145" fill="#57606a" font-size="10">GitHub contribution calendar · refreshed daily · Argentina time</text>
+            </g>
+          </svg>
+          '''
+          path = "/repos/" + repo + "/contents/profile/streak.svg"
+          payload = {"message":"chore: refresh official contribution calendar card","content":base64.b64encode(svg.encode()).decode(),"branch":"main"}
+          try:
+              old = request(path + "?ref=main", writer)
+          except HTTPError as exc:
+              if exc.code != 404:
+                  raise
+          else:
+              if base64.b64decode(old["content"]).decode() == svg:
+                  print("Contribution card unchanged.")
+                  raise SystemExit(0)
+              payload["sha"] = old["sha"]
+          request(path, writer, "PUT", payload)
+          print(f"Contribution card saved: total={total}, current={current}, longest={longest}, today={dates.get(today, 0)}")
+          PY
