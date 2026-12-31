@@ -137,7 +137,7 @@ jobs:
             </g>
           </svg>
           '''
-          path = "/repos/" + repo + "/contents/profile/streak.svg"
+          path = "/repos/" + repo + "/contents/profile/streak-blue.svg"
           payload = {"message":"chore: refresh official contribution calendar card","content":base64.b64encode(svg.encode()).decode(),"branch":"main"}
           try:
               old = request(path + "?ref=main", writer)
@@ -156,7 +156,7 @@ jobs:
           readme_path = "/repos/" + repo + "/contents/README.md"
           entry = request(readme_path + "?ref=main", writer)
           original = base64.b64decode(entry["content"]).decode("utf-8")
-          raw_url = "https://raw.githubusercontent.com/" + repo + "/main/profile/streak.svg?v=" + version
+          raw_url = "https://raw.githubusercontent.com/" + repo + "/main/profile/streak-blue.svg?v=" + version
           pattern = r'<img src="[^"]+" alt="GitHub contribution calendar — total contributions, current streak and longest streak"/>'
           replacement = '<img src="' + raw_url + '" alt="GitHub contribution calendar — total contributions, current streak and longest streak"/>'
           updated, count = re.subn(pattern, lambda _: replacement, original)
