@@ -121,7 +121,7 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 <!-- STATS:LANGUAGES:END -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/SgtMimi/SgtMImi/main/profile/streak-blue.svg?v=ad4df9c88a2eafcbe9cf60de15ca81a3c709b4cd" alt="GitHub contribution calendar — total contributions, current streak and longest streak"/>
+  <img src="https://raw.githubusercontent.com/SgtMimi/SgtMImi/main/profile/streak-blue.svg?v=cef5c3d9cf94cf3b15e9aa7d388dfb68d1255528" alt="GitHub contribution calendar — total contributions, current streak and longest streak"/>
 </p>
 
 <!-- STATS:ANOXIA:START -->
