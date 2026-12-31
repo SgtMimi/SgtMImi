@@ -86,33 +86,53 @@ jobs:
           
           total = sum(dates.values())
           longest = current = run = 0
+          longest_start = longest_end = None
           for d in sorted(dates):
               run = run + 1 if dates[d] > 0 else 0
-              longest = max(longest, run)
+              if run > longest:
+                  longest = run
+                  longest_end = d
+                  longest_start = d - dt.timedelta(days=run-1)
           d = today
           if dates.get(d, 0) == 0:
               d -= dt.timedelta(days=1)
+          current_end = d
           while dates.get(d, 0) > 0:
               current += 1
               d -= dt.timedelta(days=1)
+          current_start = d + dt.timedelta(days=1)
+          
+          def fmt(d, with_year=True):
+              if d is None:
+                  return "—"
+              result = f"{d:%b} {d.day}"
+              return f"{result}, {d.year}" if with_year else result
+          
+          def date_range(start, end, with_year=True):
+              if start is None or end is None:
+                  return "—"
+              if start == end:
+                  return fmt(start, with_year)
+              return f"{fmt(start, with_year)} – {fmt(end, with_year)}"
           
           def esc(v):
               return html.escape(str(v), quote=True)
-          svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="555" height="162" viewBox="0 0 555 162" role="img" aria-label="GitHub contribution calendar: {total} total, {current} day current streak, {longest} day longest streak">
-            <rect x="0.5" y="0.5" width="554" height="161" rx="12" fill="#ffffff" stroke="#d0d7de"/>
-            <path d="M185 19V133M370 19V133" stroke="#d8dee4"/>
-            <g font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="#0969da">
-              <text x="92.5" y="64" font-size="26" font-weight="700">{esc(total)}</text>
-              <text x="92.5" y="91" font-size="12">Total Contributions</text>
-              <text x="92.5" y="111" font-size="10" fill="#57606a">Since {esc(created.isoformat())}</text>
-              <circle cx="277.5" cy="52" r="28" fill="none" stroke="#0969da" stroke-width="3"/>
-              <text x="277.5" y="61" font-size="25" font-weight="700">{esc(current)}</text>
-              <text x="277.5" y="91" font-size="12" font-weight="700">Current Streak</text>
-              <text x="277.5" y="111" font-size="10" fill="#57606a">{esc(today.isoformat())}</text>
-              <text x="462.5" y="64" font-size="26" font-weight="700">{esc(longest)}</text>
-              <text x="462.5" y="91" font-size="12">Longest Streak</text>
-              <text x="462.5" y="111" font-size="10" fill="#57606a">Consecutive days</text>
-              <text x="277.5" y="145" fill="#57606a" font-size="10">GitHub contribution calendar · refreshed daily · Argentina time</text>
+          current_dates = date_range(current_start, current_end, False) if current else fmt(today, False)
+          longest_dates = date_range(longest_start, longest_end)
+          svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-label="GitHub contribution calendar: {total} total, {current} day current streak, {longest} day longest streak">
+            <path d="M165 29V160M330 29V160" stroke="#d0d7de" stroke-width="1" opacity=".65"/>
+            <g font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="#0064d2">
+              <text x="82.5" y="79" font-size="27" font-weight="700">{esc(total)}</text>
+              <text x="82.5" y="111" font-size="12">Total Contributions</text>
+              <text x="82.5" y="139" font-size="11" fill="#53817d">{esc(fmt(created))} – Present</text>
+              <path d="M 237 38 A 38 38 0 1 0 258 38" fill="none" stroke="#0064d2" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M248 8 C244 14 248 17 243 20 C242 18 240 17 239 17 C235 25 240 31 247 31 C254 31 258 25 254 18 C253 14 250 10 248 8Z M248 22 C252 26 250 29 247 29 C244 28 243 25 248 22Z" fill-rule="evenodd" fill="#0064d2"/>
+              <text x="247.5" y="81" font-size="26" font-weight="700">{esc(current)}</text>
+              <text x="247.5" y="139" font-size="13" font-weight="700">Current Streak</text>
+              <text x="247.5" y="168" font-size="11" fill="#53817d">{esc(current_dates)}</text>
+              <text x="412.5" y="79" font-size="27" font-weight="700">{esc(longest)}</text>
+              <text x="412.5" y="111" font-size="12">Longest Streak</text>
+              <text x="412.5" y="139" font-size="10.5" fill="#53817d">{esc(longest_dates)}</text>
             </g>
           </svg>
           '''
