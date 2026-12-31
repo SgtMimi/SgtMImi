@@ -178,8 +178,8 @@ jobs:
               "TypeScript": ("3178C6", "typescript"), "CSS": ("663399", "css"),
               "C++": ("00599C", "cplusplus"), "Rust": ("B7410E", "rust"),
               "Go": ("007D9C", "go"), "Java": ("B07219", None), "SQL": ("336791", None),
-              "Blood": ("9B1C31", None), "C": ("A8B9CC", None),
-              "Shell": ("4EAA25", None), "Batchfile": ("0078D4", None),
+              "Blood": ("9B1C31", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTEyIDFDMTAgNSA0IDExIDQgMTVhOCA4IDAgMCAwIDE2IDBjMC00LTYtMTAtOC0xNFoiLz48L3N2Zz4="), "C": ("A8B9CC", "c"),
+              "Shell": ("4EAA25", "gnubash"), "Batchfile": ("0078D4", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cmVjdCB4PSIyIiB5PSI0IiB3aWR0aD0iMjAiIGhlaWdodD0iMTYiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJtNiA5IDMgMy0zIDNtNSAwaDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+"),
           }
           language_lines = []
           for language, size in languages.most_common():
