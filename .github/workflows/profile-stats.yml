@@ -104,10 +104,25 @@ jobs:
           if not latest:
               raise RuntimeError("No ANOXIA commits returned")
           
-          # GitHub's language classifier covers every recognized language on default branches.
+          # Blood is not yet reliably classified by GitHub Linguist. Count its actual source tree.
+          blood_project = request("/repos/" + quote(owner, safe="") + "/blood-shield")
+          repos[blood_project["full_name"].lower()] = blood_project
+          blood_path = repo_path(blood_project)
+          blood_tips = {branch["commit"]["sha"] for branch in pages(blood_path + "/branches")}
+          blood_commits = set()
+          blood_latest = None
+          for tip in sorted(blood_tips):
+              first = True
+              for commit in pages(blood_path + "/commits", sha=tip):
+                  blood_commits.add(commit["sha"])
+                  if first:
+                      candidate = (commit["commit"]["committer"]["date"], commit["sha"])
+                      blood_latest = max(blood_latest, candidate) if blood_latest else candidate
+                      first = False
+          # Use GitHub language bytes for the remaining repositories; avoid double-counting projects.
           languages = Counter()
           for repo in repos.values():
-              if repo is not project:
+              if repo["full_name"].lower() not in (project["full_name"].lower(), blood_project["full_name"].lower()):
                   languages.update(request(repo_path(repo) + "/languages"))
           
           # ANOXIA is under active development on non-default branches. Count source bytes in
@@ -124,7 +139,8 @@ jobs:
               ".dart": "Dart", ".vue": "Vue", ".svelte": "Svelte", ".fs": "F#",
               ".vb": "Visual Basic .NET", ".hlsl": "HLSL", ".shader": "ShaderLab",
               ".glsl": "GLSL", ".compute": "HLSL", ".wgsl": "WGSL", ".zig": "Zig",
-              ".ex": "Elixir", ".exs": "Elixir", ".scala": "Scala", ".pl": "Perl"
+              ".ex": "Elixir", ".exs": "Elixir", ".scala": "Scala", ".pl": "Perl",
+              ".blood": "Blood", ".cmd": "Batchfile", ".bat": "Batchfile"
           }
           tree = request(path + "/git/trees/" + latest[1] + "?recursive=1")
           if tree.get("truncated"):
@@ -140,6 +156,18 @@ jobs:
               if language:
                   project_languages[language] += item.get("size", 0)
           languages.update(project_languages)
+          blood_languages = Counter()
+          if blood_latest:
+              blood_tree = request(blood_path + "/git/trees/" + blood_latest[1] + "?recursive=1")
+              if blood_tree.get("truncated"):
+                  raise RuntimeError("Blood Shield tree is truncated; refusing to publish incomplete stats")
+              for item in blood_tree["tree"]:
+                  if item["type"] != "blob" or item["path"].startswith(("vendor/", "node_modules/", "target/", "build/", "dist/", "bin/", "obj/")):
+                      continue
+                  language = extensions.get(os.path.splitext(item["path"])[1].lower())
+                  if language:
+                      blood_languages[language] += item.get("size", 0)
+          languages.update(blood_languages)
           total = sum(languages.values())
           if not total:
               raise RuntimeError("No language data returned")
@@ -150,6 +178,8 @@ jobs:
               "TypeScript": ("3178C6", "typescript"), "CSS": ("663399", "css"),
               "C++": ("00599C", "cplusplus"), "Rust": ("B7410E", "rust"),
               "Go": ("007D9C", "go"), "Java": ("B07219", None), "SQL": ("336791", None),
+              "Blood": ("9B1C31", None), "C": ("A8B9CC", None),
+              "Shell": ("4EAA25", None), "Batchfile": ("0078D4", None),
           }
           language_lines = []
           for language, size in languages.most_common():
@@ -157,7 +187,7 @@ jobs:
                   continue
               color, logo = styles.get(language, ("52677C", None))
               language_lines.append(badge(language, f"{size / total:.1%}", color, logo))
-          lang_block = '\n<p align="center"><b>Languages used — public repositories + accessible private repositories</b></p>\n\n<p align="center">\n' + "\n".join(language_lines) + '\n</p>\n\n<p align="center"><sub>Automatically updated daily. GitHub language bytes for default branches; ANOXIA source bytes from its latest branch tip (recognized source extensions, excluding Unity tutorial files and assets).</sub></p>\n'
+          lang_block = '\n<p align="center"><b>Languages used — public repositories + accessible private repositories</b></p>\n\n<p align="center">\n' + "\n".join(language_lines) + '\n</p>\n\n<p align="center"><sub>Automatically updated daily. GitHub language bytes for other default branches; ANOXIA and Blood Shield source bytes from their latest active branch tips (recognized source extensions, including .blood; excluding generated files and assets).</sub></p>\n'
           project_lines = [badge("Commits", len(commits), "1476B8")]
           for language, _ in project_languages.most_common():
               color, logo = styles.get(language, ("52677C", None))
@@ -165,6 +195,20 @@ jobs:
           project_lines.append(badge("Engine", "Unity", "222C37", "unity"))
           project_block = '\n<p align="center"><b>ANOXIA — Active development</b><br/>\n' + "\n".join(project_lines) + '\n</p>\n\n<p align="center"><sub>Automatically updated daily. Unique repository commits across all branches; private code remains private.</sub></p>\n'
           
+          blood_total = sum(blood_languages.values())
+          blood_lines = [badge("Commits", len(blood_commits), "1476B8")]
+          if blood_total:
+              blood_lines.append(badge("Blood", f"{blood_languages.get('Blood', 0) / blood_total:.1%}", "9B1C31"))
+          else:
+              blood_lines.append(badge("Blood", "No source yet", "9B1C31"))
+          blood_lines.extend([badge("Platform", "Windows", "0078D4"), badge("Focus", "Defensive Cybersecurity", "385E50")])
+          blood_block = '\n<p align="center"><b>Blood Shield — Early development</b><br/>\n' + "\n".join(blood_lines) + '\n</p>\n\n<p align="center"><sub>Automatically updated daily. Blood percentage within Blood Shield by recognized source bytes; commits deduplicated across branches.</sub></p>\n'
+          public_count = 1 + sum(1 for repo in repos.values() if not repo["private"])
+          highlights = [badge("Public repositories", public_count, "1476B8", "github"),
+                        badge("ANOXIA commits", len(commits), "512BD4"),
+                        badge("Blood Shield commits", len(blood_commits), "9B1C31")]
+          highlight_block = '\n<p align="center"><b>GitHub project milestones</b><br/>\n' + "\n".join(highlights) + '\n</p>\n<p align="center"><sub>Verified repository metrics, refreshed daily; not official GitHub achievement ranks.</sub></p>\n'
+
           def replace_block(text, name, body):
               begin = "<!-- STATS:" + name + ":START -->"
               end = "<!-- STATS:" + name + ":END -->"
@@ -178,7 +222,10 @@ jobs:
           
           entry = request("/repos/" + profile + "/contents/README.md?ref=main", writer)
           original = base64.b64decode(entry["content"]).decode("utf-8")
-          updated = replace_block(replace_block(original, "LANGUAGES", lang_block), "ANOXIA", project_block)
+          updated = replace_block(original, "LANGUAGES", lang_block)
+          updated = replace_block(updated, "ANOXIA", project_block)
+          updated = replace_block(updated, "BLOOD", blood_block)
+          updated = replace_block(updated, "HIGHLIGHTS", highlight_block)
           if original == updated:
               print("Statistics unchanged.")
           else:
