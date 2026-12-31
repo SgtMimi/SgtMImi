@@ -16,7 +16,7 @@
 - 📊 Focused on Business Analysis, Data Analytics, Business Intelligence and process improvement.
 - ⚙️ Experience automating administrative workflows with Microsoft Access, including more than 150 service bills.
 - 🌱 Currently expanding my knowledge of artificial intelligence, cybersecurity, networking and business intelligence.
-- 🔭 Featured project: [Retail Sales Analysis — Power BI](https://github.com/SgtMimi/ARCHIVOS-DA).
+- 🔭 Featured projects: [Retail Sales Analysis — Power BI](https://github.com/SgtMimi/ARCHIVOS-DA), **ANOXIA** (Unity & C#) and [Blood Shield](https://github.com/SgtMimi/blood-shield) (Blood & defensive cybersecurity).
 - 🎓 IBM SkillsBuild Business Analyst Certificate & Data Analytics Certificate | Coderhouse Data Analytics & Web Development | SQL training.
 - 🌎 Spanish (native) and English (B1).
 - ⚡ Outside technology: sports, movies, gaming and cats.
@@ -46,15 +46,21 @@ Problem framing · Stakeholder analysis · Requirements · Process improvement �
   <a href="https://git-scm.com"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" alt="Git" width="40" height="40"/></a>
 </p>
 
-## 🛡️ Cybersecurity — Continuous Learning
+## 🛡️ Cybersecurity — Continuous Learning & Hobby Projects
 
 <p>
   <img src="https://img.shields.io/badge/Networking-176B87?style=for-the-badge" alt="Networking"/>
   <img src="https://img.shields.io/badge/Security%20Fundamentals-34495E?style=for-the-badge" alt="Security fundamentals"/>
   <img src="https://img.shields.io/badge/Risk%20Awareness-385E50?style=for-the-badge" alt="Risk awareness"/>
+  <img src="https://img.shields.io/badge/Blood-9B1C31?style=for-the-badge" alt="Blood programming language"/>
+  <img src="https://img.shields.io/badge/Windows-0078D4?style=for-the-badge" alt="Windows"/>
 </p>
 
 Developing knowledge of network security, secure practices, firewalls and VPN fundamentals.
+
+- **[Blood Shield](https://github.com/SgtMimi/blood-shield)** — Personal cybersecurity software project for Windows, in early development, using Blood as its primary programming language.
+- Planned scope: real-time antivirus and antimalware protection, application-aware firewall, IDS/IPS, endpoint monitoring and behavioral detection (EDR), quarantine and incident logging.
+- Exploring modular, event-driven architecture, resource-efficient security monitoring and AI-assisted software development. This is a learning project, not a production-ready security product.
 
 ## 🎮 Game Development — Hobby Projects
 
@@ -79,7 +85,8 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 | [Retail Sales Analysis](https://github.com/SgtMimi/ARCHIVOS-DA) | Power BI, sales data and relational modeling |
 | [Web Portfolio Project](https://github.com/SgtMimi/proyecto_porfolio) | Web development and responsive design planning |
 | [Professional Portfolio](https://sgtmimi.github.io/) | Business Analysis and Data Analytics portfolio |
-| ANOXIA (private project) | Hobbyist game development with Unity and C# |
+| ANOXIA (private project) | Survival game development with Unity and C# |
+| [Blood Shield](https://github.com/SgtMimi/blood-shield) | Windows cybersecurity platform, Blood, modular architecture (early development) |
 | [JavaScript Practice](https://github.com/SgtMimi/java) | Programming fundamentals |
 
 ## 📈 GitHub Activity
@@ -119,6 +126,14 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 <p align="center"><sub>Automatically updated daily. Unique repository commits across all branches; private code remains private.</sub></p>
 
 <!-- STATS:ANOXIA:END -->
+
+<p align="center"><b>Blood Shield — Early development</b><br/>
+  <img src="https://img.shields.io/badge/Language-Blood-9B1C31?style=for-the-badge" alt="Language Blood"/>
+  <img src="https://img.shields.io/badge/Platform-Windows-0078D4?style=for-the-badge" alt="Platform Windows"/>
+  <img src="https://img.shields.io/badge/Focus-Defensive%20Cybersecurity-385E50?style=for-the-badge" alt="Focus Defensive Cybersecurity"/>
+</p>
+
+<p align="center"><sub>Project technology and focus; not yet included as a separate measured language statistic.</sub></p>
 
 ## 🤝 Connect with me
 
