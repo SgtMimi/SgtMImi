@@ -195,14 +195,9 @@ jobs:
           project_lines.append(badge("Engine", "Unity", "222C37", "unity"))
           project_block = '\n<p align="center"><b>ANOXIA — Active development</b><br/>\n' + "\n".join(project_lines) + '\n</p>\n\n<p align="center"><sub>Automatically updated daily. Unique repository commits across all branches; private code remains private.</sub></p>\n'
           
-          blood_total = sum(blood_languages.values())
-          blood_lines = [badge("Commits", len(blood_commits), "1476B8")]
-          if blood_total:
-              blood_lines.append(badge("Blood", f"{blood_languages.get('Blood', 0) / blood_total:.1%}", "9B1C31"))
-          else:
-              blood_lines.append(badge("Blood", "No source yet", "9B1C31"))
+          blood_lines = [badge("Commits", len(blood_commits), "1476B8"), badge("Language", "Blood", "9B1C31")]
           blood_lines.extend([badge("Platform", "Windows", "0078D4"), badge("Focus", "Defensive Cybersecurity", "385E50")])
-          blood_block = '\n<p align="center"><b>Blood Shield — Early development</b><br/>\n' + "\n".join(blood_lines) + '\n</p>\n\n<p align="center"><sub>Automatically updated daily. Blood percentage within Blood Shield by recognized source bytes; commits deduplicated across branches.</sub></p>\n'
+          blood_block = '\n<p align="center"><b>Blood Shield — Early development</b><br/>\n' + "\n".join(blood_lines) + '\n</p>\n\n<p align="center"><sub>Automatically updated daily. Unique repository commits across all branches.</sub></p>\n'
           public_count = 1 + sum(1 for repo in repos.values() if not repo["private"])
           highlights = [badge("Public repositories", public_count, "1476B8", "github"),
                         badge("ANOXIA commits", len(commits), "512BD4"),
