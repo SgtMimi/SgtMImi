@@ -28,6 +28,7 @@ jobs:
           import html
           import json
           import os
+          import re
           from urllib.error import HTTPError
           from urllib.request import Request, urlopen
           from zoneinfo import ZoneInfo
@@ -143,11 +144,26 @@ jobs:
           except HTTPError as exc:
               if exc.code != 404:
                   raise
+              old = None
+          if old and base64.b64decode(old["content"]).decode() == svg:
+              version = old["sha"]
           else:
-              if base64.b64decode(old["content"]).decode() == svg:
-                  print("Contribution card unchanged.")
-                  raise SystemExit(0)
-              payload["sha"] = old["sha"]
-          request(path, writer, "PUT", payload)
+              if old:
+                  payload["sha"] = old["sha"]
+              saved = request(path, writer, "PUT", payload)
+              version = saved["content"]["sha"]
+          # A versioned raw URL prevents stale rendered images; refresh only when necessary.
+          readme_path = "/repos/" + repo + "/contents/README.md"
+          entry = request(readme_path + "?ref=main", writer)
+          original = base64.b64decode(entry["content"]).decode("utf-8")
+          raw_url = "https://raw.githubusercontent.com/" + repo + "/main/profile/streak.svg?v=" + version
+          pattern = r'<img src="[^"]+" alt="GitHub contribution calendar — total contributions, current streak and longest streak"/>'
+          replacement = '<img src="' + raw_url + '" alt="GitHub contribution calendar — total contributions, current streak and longest streak"/>'
+          updated, count = re.subn(pattern, lambda _: replacement, original)
+          if count != 1:
+              raise RuntimeError("Contribution-card image not found or duplicated")
+          if updated != original:
+              request(readme_path, writer, "PUT", {"message":"chore: refresh streak card image version",
+                      "content":base64.b64encode(updated.encode()).decode(), "sha":entry["sha"], "branch":"main"})
           print(f"Contribution card saved: total={total}, current={current}, longest={longest}, today={dates.get(today, 0)}")
           PY
