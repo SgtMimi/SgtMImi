@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-label="GitHub contribution calendar: 98 total, 1 day current streak, 4 day longest streak">
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-label="GitHub contribution calendar: 99 total, 1 day current streak, 4 day longest streak">
   <path d="M165 29V160M330 29V160" stroke="#d0d7de" stroke-width="1" opacity=".65"/>
-  <g font-family="Arial,Helvetica,sans-serif" text-anchor="middle" fill="#0064d2">
-    <text x="82.5" y="79" font-size="27" font-weight="700">98</text>
-    <text x="82.5" y="111" font-size="12">Total Contributions</text>
-    <text x="82.5" y="139" font-size="11" fill="#53817d">Jun 14, 2022 – Present</text>
+  <g font-family="Segoe UI, Ubuntu, sans-serif" text-anchor="middle" fill="#0064d2">
+    <text x="82.5" y="79" font-size="28" font-weight="700">99</text>
+    <text x="82.5" y="111" font-size="14">Total Contributions</text>
+    <text x="82.5" y="139" font-size="12" fill="#53817d">Jun 14, 2022 – Present</text>
     <path d="M 237 38 A 38 38 0 1 0 258 38" fill="none" stroke="#0064d2" stroke-width="4.5" stroke-linecap="round"/>
     <path d="M248 8 C244 14 248 17 243 20 C242 18 240 17 239 17 C235 25 240 31 247 31 C254 31 258 25 254 18 C253 14 250 10 248 8Z M248 22 C252 26 250 29 247 29 C244 28 243 25 248 22Z" fill-rule="evenodd" fill="#0064d2"/>
-    <text x="247.5" y="81" font-size="26" font-weight="700">1</text>
-    <text x="247.5" y="139" font-size="13" font-weight="700">Current Streak</text>
-    <text x="247.5" y="168" font-size="11" fill="#53817d">Dec 31</text>
-    <text x="412.5" y="79" font-size="27" font-weight="700">4</text>
-    <text x="412.5" y="111" font-size="12">Longest Streak</text>
-    <text x="412.5" y="139" font-size="10.5" fill="#53817d">Dec 23, 2026 – Dec 26, 2026</text>
+    <text x="247.5" y="81" font-size="28" font-weight="700">1</text>
+    <text x="247.5" y="139" font-size="14" font-weight="700">Current Streak</text>
+    <text x="247.5" y="168" font-size="12" fill="#53817d">Dec 31</text>
+    <text x="412.5" y="79" font-size="28" font-weight="700">4</text>
+    <text x="412.5" y="111" font-size="14">Longest Streak</text>
+    <text x="412.5" y="139" font-size="12" fill="#53817d">Dec 23, 2026 – Dec 26, 2026</text>
   </g>
 </svg>
