@@ -140,12 +140,12 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 
 <p align="center"><b>Blood Shield — Early development</b><br/>
   <img src="https://img.shields.io/badge/Commits-2-1476B8?style=for-the-badge" alt="Commits 2"/>
-  <img src="https://img.shields.io/badge/Blood-92.3%25-9B1C31?style=for-the-badge" alt="Blood 92.3%"/>
+  <img src="https://img.shields.io/badge/Language-Blood-9B1C31?style=for-the-badge" alt="Language Blood"/>
   <img src="https://img.shields.io/badge/Platform-Windows-0078D4?style=for-the-badge" alt="Platform Windows"/>
   <img src="https://img.shields.io/badge/Focus-Defensive%20Cybersecurity-385E50?style=for-the-badge" alt="Focus Defensive Cybersecurity"/>
 </p>
 
-<p align="center"><sub>Automatically updated daily. Blood percentage within Blood Shield by recognized source bytes; commits deduplicated across branches.</sub></p>
+<p align="center"><sub>Automatically updated daily. Unique repository commits across all branches.</sub></p>
 
 <!-- STATS:BLOOD:END -->
 
