@@ -6,9 +6,16 @@
   <img src="https://komarev.com/ghpvc/?username=sgtmimi&label=Profile%20views&color=0e75b6&style=flat" alt="Profile views"/>
 </p>
 
-<p align="center">
-  <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-profile-trophy.vercel.app/?username=sgtmimi&theme=flat&no-frame=true&margin-w=8" alt="GitHub trophies"/></a>
+<!-- STATS:HIGHLIGHTS:START -->
+
+<p align="center"><b>GitHub project milestones</b><br/>
+  <img src="https://img.shields.io/badge/Public%20repositories-6-1476B8?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Public repositories 6"/>
+  <img src="https://img.shields.io/badge/ANOXIA%20commits-28-512BD4?style=for-the-badge" alt="ANOXIA commits 28"/>
+  <img src="https://img.shields.io/badge/Blood%20Shield%20commits-2-9B1C31?style=for-the-badge" alt="Blood Shield commits 2"/>
 </p>
+<p align="center"><sub>Verified repository metrics, refreshed daily; not official GitHub achievement ranks.</sub></p>
+
+<!-- STATS:HIGHLIGHTS:END -->
 
 ## 👨‍💻 About me
 
@@ -91,23 +98,25 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 
 ## 📈 GitHub Activity
 
-<p align="center"><b>Public repository statistics</b></p>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=sgtmimi&show_icons=true&include_all_commits=true&theme=transparent&hide_border=true" alt="Public GitHub statistics — all-time commits"/>
-</p>
+<p align="center"><a href="https://github.com/SgtMimi?tab=repositories">Public repositories</a> · <a href="https://github.com/SgtMimi">Contribution activity</a></p>
 
 <!-- STATS:LANGUAGES:START -->
 
 <p align="center"><b>Languages used — public repositories + accessible private repositories</b></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/C%23-96.6%25-512BD4?style=for-the-badge&amp;logo=csharp&amp;logoColor=white" alt="C# 96.6%"/>
-  <img src="https://img.shields.io/badge/HTML-3.1%25-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="HTML 3.1%"/>
-  <img src="https://img.shields.io/badge/JavaScript-0.4%25-D4A900?style=for-the-badge&amp;logo=javascript&amp;logoColor=white" alt="JavaScript 0.4%"/>
+  <img src="https://img.shields.io/badge/C%23-77.7%25-512BD4?style=for-the-badge&amp;logo=csharp&amp;logoColor=white" alt="C# 77.7%"/>
+  <img src="https://img.shields.io/badge/Blood-18.1%25-9B1C31?style=for-the-badge" alt="Blood 18.1%"/>
+  <img src="https://img.shields.io/badge/HTML-2.5%25-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="HTML 2.5%"/>
+  <img src="https://img.shields.io/badge/C-0.4%25-A8B9CC?style=for-the-badge" alt="C 0.4%"/>
+  <img src="https://img.shields.io/badge/Shell-0.3%25-4EAA25?style=for-the-badge" alt="Shell 0.3%"/>
+  <img src="https://img.shields.io/badge/JavaScript-0.3%25-D4A900?style=for-the-badge&amp;logo=javascript&amp;logoColor=white" alt="JavaScript 0.3%"/>
+  <img src="https://img.shields.io/badge/Batchfile-0.2%25-0078D4?style=for-the-badge" alt="Batchfile 0.2%"/>
+  <img src="https://img.shields.io/badge/C%2B%2B-0.2%25-00599C?style=for-the-badge&amp;logo=cplusplus&amp;logoColor=white" alt="C++ 0.2%"/>
+  <img src="https://img.shields.io/badge/Rust-0.2%25-B7410E?style=for-the-badge&amp;logo=rust&amp;logoColor=white" alt="Rust 0.2%"/>
 </p>
 
-<p align="center"><sub>Automatically updated daily. GitHub language bytes for default branches; ANOXIA source bytes from its latest branch tip (recognized source extensions, excluding Unity tutorial files and assets).</sub></p>
+<p align="center"><sub>Automatically updated daily. GitHub language bytes for other default branches; ANOXIA and Blood Shield source bytes from their latest active branch tips (recognized source extensions, including .blood; excluding generated files and assets).</sub></p>
 
 <!-- STATS:LANGUAGES:END -->
 
@@ -127,13 +136,18 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 
 <!-- STATS:ANOXIA:END -->
 
+<!-- STATS:BLOOD:START -->
+
 <p align="center"><b>Blood Shield — Early development</b><br/>
-  <img src="https://img.shields.io/badge/Language-Blood-9B1C31?style=for-the-badge" alt="Language Blood"/>
+  <img src="https://img.shields.io/badge/Commits-2-1476B8?style=for-the-badge" alt="Commits 2"/>
+  <img src="https://img.shields.io/badge/Blood-92.3%25-9B1C31?style=for-the-badge" alt="Blood 92.3%"/>
   <img src="https://img.shields.io/badge/Platform-Windows-0078D4?style=for-the-badge" alt="Platform Windows"/>
   <img src="https://img.shields.io/badge/Focus-Defensive%20Cybersecurity-385E50?style=for-the-badge" alt="Focus Defensive Cybersecurity"/>
 </p>
 
-<p align="center"><sub>Project technology and focus; not yet included as a separate measured language statistic.</sub></p>
+<p align="center"><sub>Automatically updated daily. Blood percentage within Blood Shield by recognized source bytes; commits deduplicated across branches.</sub></p>
+
+<!-- STATS:BLOOD:END -->
 
 ## 🤝 Connect with me
 
