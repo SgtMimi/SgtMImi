@@ -10,8 +10,8 @@
 
 <p align="center"><b>GitHub project milestones</b><br/>
   <img src="https://img.shields.io/badge/Public%20repositories-6-1476B8?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Public repositories 6"/>
-  <img src="https://img.shields.io/badge/ANOXIA%20commits-28-512BD4?style=for-the-badge" alt="ANOXIA commits 28"/>
-  <img src="https://img.shields.io/badge/Blood%20Shield%20commits-2-9B1C31?style=for-the-badge" alt="Blood Shield commits 2"/>
+  <img src="https://img.shields.io/badge/ANOXIA%20commits-30-512BD4?style=for-the-badge" alt="ANOXIA commits 30"/>
+  <img src="https://img.shields.io/badge/Blood%20Shield%20commits-4-9B1C31?style=for-the-badge" alt="Blood Shield commits 4"/>
 </p>
 <p align="center"><sub>Verified repository metrics, refreshed daily; not official GitHub achievement ranks.</sub></p>
 
@@ -127,7 +127,7 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 <!-- STATS:ANOXIA:START -->
 
 <p align="center"><b>ANOXIA — Active development</b><br/>
-  <img src="https://img.shields.io/badge/Commits-28-1476B8?style=for-the-badge" alt="Commits 28"/>
+  <img src="https://img.shields.io/badge/Commits-30-1476B8?style=for-the-badge" alt="Commits 30"/>
   <img src="https://img.shields.io/badge/Language-C%23-512BD4?style=for-the-badge&amp;logo=csharp&amp;logoColor=white" alt="Language C#"/>
   <img src="https://img.shields.io/badge/Engine-Unity-222C37?style=for-the-badge&amp;logo=unity&amp;logoColor=white" alt="Engine Unity"/>
 </p>
@@ -139,7 +139,7 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 <!-- STATS:BLOOD:START -->
 
 <p align="center"><b>Blood Shield — Early development</b><br/>
-  <img src="https://img.shields.io/badge/Commits-2-1476B8?style=for-the-badge" alt="Commits 2"/>
+  <img src="https://img.shields.io/badge/Commits-4-1476B8?style=for-the-badge" alt="Commits 4"/>
   <img src="https://img.shields.io/badge/Language-Blood-9B1C31?style=for-the-badge" alt="Language Blood"/>
   <img src="https://img.shields.io/badge/Platform-Windows-0078D4?style=for-the-badge" alt="Platform Windows"/>
   <img src="https://img.shields.io/badge/Focus-Defensive%20Cybersecurity-385E50?style=for-the-badge" alt="Focus Defensive Cybersecurity"/>
