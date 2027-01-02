@@ -11,7 +11,7 @@
 <p align="center"><b>GitHub project milestones</b><br/>
   <img src="https://img.shields.io/badge/Public%20repositories-6-1476B8?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Public repositories 6"/>
   <img src="https://img.shields.io/badge/ANOXIA%20commits-30-512BD4?style=for-the-badge" alt="ANOXIA commits 30"/>
-  <img src="https://img.shields.io/badge/Blood%20Shield%20commits-4-9B1C31?style=for-the-badge" alt="Blood Shield commits 4"/>
+  <img src="https://img.shields.io/badge/Blood%20Shield%20commits-7-9B1C31?style=for-the-badge" alt="Blood Shield commits 7"/>
 </p>
 <p align="center"><sub>Verified repository metrics, refreshed daily; not official GitHub achievement ranks.</sub></p>
 
@@ -105,13 +105,13 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 <p align="center"><b>Languages used — public repositories + accessible private repositories</b></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/C%23-77.7%25-512BD4?style=for-the-badge&amp;logo=csharp&amp;logoColor=white" alt="C# 77.7%"/>
-  <img src="https://img.shields.io/badge/Blood-18.1%25-9B1C31?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTEyIDFDMTAgNSA0IDExIDQgMTVhOCA4IDAgMCAwIDE2IDBjMC00LTYtMTAtOC0xNFoiLz48L3N2Zz4%3D&amp;logoColor=white" alt="Blood 18.1%"/>
-  <img src="https://img.shields.io/badge/HTML-2.5%25-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="HTML 2.5%"/>
-  <img src="https://img.shields.io/badge/C-0.4%25-A8B9CC?style=for-the-badge&amp;logo=c&amp;logoColor=white" alt="C 0.4%"/>
+  <img src="https://img.shields.io/badge/C%23-75.3%25-512BD4?style=for-the-badge&amp;logo=csharp&amp;logoColor=white" alt="C# 75.3%"/>
+  <img src="https://img.shields.io/badge/Blood-18.9%25-9B1C31?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTEyIDFDMTAgNSA0IDExIDQgMTVhOCA4IDAgMCAwIDE2IDBjMC00LTYtMTAtOC0xNFoiLz48L3N2Zz4%3D&amp;logoColor=white" alt="Blood 18.9%"/>
+  <img src="https://img.shields.io/badge/HTML-2.4%25-E34F26?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="HTML 2.4%"/>
+  <img src="https://img.shields.io/badge/C-1.9%25-A8B9CC?style=for-the-badge&amp;logo=c&amp;logoColor=white" alt="C 1.9%"/>
+  <img src="https://img.shields.io/badge/Batchfile-0.5%25-0078D4?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cmVjdCB4PSIyIiB5PSI0IiB3aWR0aD0iMjAiIGhlaWdodD0iMTYiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJtNiA5IDMgMy0zIDNtNSAwaDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B&amp;logoColor=white" alt="Batchfile 0.5%"/>
   <img src="https://img.shields.io/badge/Shell-0.3%25-4EAA25?style=for-the-badge&amp;logo=gnubash&amp;logoColor=white" alt="Shell 0.3%"/>
   <img src="https://img.shields.io/badge/JavaScript-0.3%25-D4A900?style=for-the-badge&amp;logo=javascript&amp;logoColor=white" alt="JavaScript 0.3%"/>
-  <img src="https://img.shields.io/badge/Batchfile-0.2%25-0078D4?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cmVjdCB4PSIyIiB5PSI0IiB3aWR0aD0iMjAiIGhlaWdodD0iMTYiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJtNiA5IDMgMy0zIDNtNSAwaDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B&amp;logoColor=white" alt="Batchfile 0.2%"/>
   <img src="https://img.shields.io/badge/C%2B%2B-0.2%25-00599C?style=for-the-badge&amp;logo=cplusplus&amp;logoColor=white" alt="C++ 0.2%"/>
   <img src="https://img.shields.io/badge/Rust-0.2%25-B7410E?style=for-the-badge&amp;logo=rust&amp;logoColor=white" alt="Rust 0.2%"/>
 </p>
@@ -139,7 +139,7 @@ Developing knowledge of network security, secure practices, firewalls and VPN fu
 <!-- STATS:BLOOD:START -->
 
 <p align="center"><b>Blood Shield — Early development</b><br/>
-  <img src="https://img.shields.io/badge/Commits-4-1476B8?style=for-the-badge" alt="Commits 4"/>
+  <img src="https://img.shields.io/badge/Commits-7-1476B8?style=for-the-badge" alt="Commits 7"/>
   <img src="https://img.shields.io/badge/Language-Blood-9B1C31?style=for-the-badge" alt="Language Blood"/>
   <img src="https://img.shields.io/badge/Platform-Windows-0078D4?style=for-the-badge" alt="Platform Windows"/>
   <img src="https://img.shields.io/badge/Focus-Defensive%20Cybersecurity-385E50?style=for-the-badge" alt="Focus Defensive Cybersecurity"/>
